@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Class 10Edu</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.admin-grid { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: flex-start; }
+@media (max-width: 1024px) { .admin-grid { grid-template-columns: 1fr; } }
+
+.admin-nav {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 16px;
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+}
+
+.a-panel { display: none; animation: fadeIn var(--t) var(--ease) both; }
+.a-panel.on { display: block; }
+
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.data-tbl th { text-align: left; padding: 16px; border-bottom: 2px solid var(--border); color: var(--ink-4); font-weight: 800; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.05em; }
+.data-tbl td { padding: 16px; border-bottom: 1px solid var(--border); color: var(--ink-2); font-weight: 500; }
+.data-tbl tr:hover { background: var(--bg-2); }
+
+.fc-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+</style>
+</head>
+<body class="admin-page">
+<div id="nb"></div>
+
+<!-- LOGIN WALL -->
+<div class="login-wall" id="loginWall">
+  <div class="premium-card" style="width:100%; max-width:400px; padding:48px; text-align:center; position:relative; overflow:hidden">
+    <div class="nav-gem" style="margin:0 auto 24px; width:64px; height:64px; font-size:28px">C</div>
+    <h1 style="font-size:1.75rem; margin-bottom:8px">Admin Portal</h1>
+    <p style="color:var(--ink-4); font-size:0.95rem; margin-bottom:32px">Secure access for platform management</p>
+    <div class="fg" style="text-align:left">
+      <label>Access Key</label>
+      <input type="password" class="fc" id="adminPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')Admin.tryLogin()">
+    </div>
+    <div id="loginErr" style="color:#EF4444; font-size:0.85rem; margin-bottom:16px; font-weight:600"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="Admin.tryLogin()">Authorize Access →</button>
+    <div id="lockTimer" style="margin-top:16px; font-size:0.8rem; color:var(--ink-4)"></div>
+  </div>
+</div>
+
+<!-- ADMIN BODY -->
+<div class="page-layout" id="adminBody" style="display:none">
+  <div id="sb"></div>
+  <main class="main-area">
+
+    <div class="page-head au">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px">
+        <div>
+          <h1 style="margin:0">Content Control</h1>
+          <p class="subtitle" style="margin-top:8px">A unified dashboard to manage the entire learning ecosystem.</p>
+        </div>
+        <div style="display:flex; gap:12px">
+          <button class="btn btn-secondary btn-sm" onclick="Admin.exportData()">Export Backup</button>
+          <button class="btn btn-secondary btn-sm" onclick="Admin.logout()">Sign Out</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-grid au-2">
+      <!-- Sidebar Nav -->
+      <nav class="admin-nav">
+        <div id="adminNavLinks"></div>
+      </nav>
+
+      <!-- Main Panels -->
+      <div class="admin-content" id="adminPanels">
+        <!-- Panels will be dynamically generated here -->
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/security.js"></script>
+<script src="js/theme_todo.js"></script>
+<script src="js/admin.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  App.initPage('admin');
+  Admin.init();
+});
+</script>
+</body>
+</html>
